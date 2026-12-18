@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+:root {
+  --bg-milk: #FAF8F2;
+  --surface-white: #FFFFFF;
+  --leaf-green: #6BCB77;
+  --sky-blue: #4DABF7;
+  --butter-yellow: #FFD93D;
+  --ink-brown: #3B322C;
+  --ink-muted: #786D65;
+  --border-soft: #EAE2D3;
+}
+
+@layer base {
+  body {
+    background-color: var(--bg-milk);
+    color: var(--ink-brown);
+    font-family: 'Pretendard', 'Gowun Dodum', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .font-cozy {
+    font-family: 'Jua', 'Gowun Dodum', 'Pretendard', sans-serif;
+    letter-spacing: -0.01em;
+  }
+}
+
+.cozy-card {
+  background-color: var(--surface-white);
+  border: 1px solid var(--border-soft);
+  border-radius: 24px;
+  box-shadow: 0 10px 28px rgba(59, 50, 44, 0.06);
+}
+
+.cozy-card-sm {
+  background-color: var(--surface-white);
+  border: 1px solid var(--border-soft);
+  border-radius: 20px;
+  box-shadow: 0 6px 18px rgba(59, 50, 44, 0.05);
+}
+
+.cozy-btn {
+  border-radius: 18px;
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1), background-color 160ms ease;
+}
+
+.cozy-btn-green {
+  background-color: #6BCB77;
+  color: #FFFFFF;
+  box-shadow: 0 4px 0 #4FB05B;
+}
+
+.cozy-btn-green:hover:not(:disabled) {
+  background-color: #5EC26A;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 #4FB05B;
+}
+
+.cozy-btn-green:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #4FB05B;
+}
+
+.cozy-btn-blue {
+  background-color: #4DABF7;
+  color: #FFFFFF;
+  box-shadow: 0 4px 0 #3391DE;
+}
+
+.cozy-btn-blue:hover:not(:disabled) {
+  background-color: #3E9FEF;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 #3391DE;
+}
+
+.cozy-btn-blue:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #3391DE;
+}
+
+.cozy-btn-cream {
+  background-color: #FAF8F2;
+  color: #3B322C;
+  border: 1px solid #E2D9C8;
+  box-shadow: 0 3px 0 #E2D9C8;
+}
+
+.cozy-btn-cream:hover:not(:disabled) {
+  background-color: #F3EFE4;
+  transform: translateY(-1px);
+}
+
+.cozy-btn-cream:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #E2D9C8;
+}
+
+.cozy-dots-bg {
+  background-image: radial-gradient(rgba(107, 203, 119, 0.14) 1.5px, transparent 1.5px);
+  background-size: 26px 26px;
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-float-gentle {
+  animation: floatGentle 3.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-gentle {
+    animation: none;
+  }
+  .cozy-btn {
+    transition: none;
+  }
+}
