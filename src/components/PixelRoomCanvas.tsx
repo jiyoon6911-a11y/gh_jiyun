@@ -186,20 +186,26 @@ export const PixelRoomCanvas: React.FC<PixelRoomCanvasProps> = ({
             <div className="flex justify-center">{renderSlotButton('wall-right')}</div>
           </div>
 
-          {/* Planner Character & Cozy Rounded Wooden Desk */}
-          <div className="relative z-10 mt-5 flex flex-col items-center">
-            <div className="animate-float-gentle -mb-3 z-10">
-              <PixelPlannerAvatar plannerType={plannerType} level={level} size={84} />
+          {/* Planner Character + 2.5D Rounded Oak Desk */}
+          <div className="relative z-10 mt-6 flex flex-col sm:flex-row items-center sm:items-end justify-center gap-4 sm:gap-5">
+            {/* Unobstructed 2.5D Character Spot */}
+            <div className="flex flex-col items-center shrink-0 z-20 sm:-mb-2">
+              <div className="mb-1 bg-white/95 border border-[#EAE2D3] rounded-full px-2.5 py-0.5 text-[10px] font-bold text-[#3B322C] shadow-[0_2px_8px_rgba(59,50,44,0.06)]">
+                {plannerType ? PLANNER_PROFILES[plannerType].shortName : '예비 기획자'}
+              </div>
+              <div className="animate-float-gentle">
+                <PixelPlannerAvatar plannerType={plannerType} level={level} size={98} />
+              </div>
             </div>
 
             {/* 2.5D Rounded Oak Desk */}
-            <div className="w-full max-w-xl rounded-[22px] bg-[#E5C49F] border-2 border-[#C8A47E] shadow-[0_10px_20px_rgba(59,50,44,0.12)] px-4 sm:px-7 pt-3 pb-3 relative z-20">
-              <div className="grid grid-cols-3 gap-2 sm:gap-5 items-end justify-items-center -mt-10 mb-1">
+            <div className="w-full max-w-md rounded-[22px] bg-[#E5C49F] border-2 border-[#C8A47E] shadow-[0_10px_20px_rgba(59,50,44,0.12)] px-3 sm:px-5 pt-3 pb-3 relative z-20">
+              <div className="grid grid-cols-3 gap-2 sm:gap-3 items-end justify-items-center -mt-10 mb-1">
                 {renderSlotButton('desk-left', 'w-16 h-16 sm:w-20 sm:h-20')}
                 {renderSlotButton('desk-center', 'w-16 h-16 sm:w-20 sm:h-20')}
                 {renderSlotButton('desk-right', 'w-16 h-16 sm:w-20 sm:h-20')}
               </div>
-              <div className="h-3 rounded-b-[16px] bg-[#D1AD84] -mx-4 sm:-mx-7 -mb-3 mt-1 border-t border-[#C49E76]" />
+              <div className="h-3 rounded-b-[16px] bg-[#D1AD84] -mx-3 sm:-mx-5 -mb-3 mt-1 border-t border-[#C49E76]" />
             </div>
           </div>
 

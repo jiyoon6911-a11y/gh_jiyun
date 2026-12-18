@@ -100,31 +100,41 @@ export const LandingView: React.FC<LandingViewProps> = ({
           </div>
 
           <div
-            className="my-5 rounded-[22px] border border-[#E2D9C8] overflow-hidden shadow-[0_6px_18px_rgba(59,50,44,0.06)]"
+            className="my-5 rounded-[24px] border border-[#E2D9C8] overflow-hidden shadow-[0_8px_22px_rgba(59,50,44,0.07)] relative"
             style={{
               background: profile
                 ? `linear-gradient(180deg, ${profile.roomTheme.wallTop} 0%, ${profile.roomTheme.wallBottom} 100%)`
                 : 'linear-gradient(180deg, #E9F8EB 0%, #D8F1DC 100%)',
             }}
           >
-            <div className="flex items-end justify-around py-5 px-3">
+            {/* Cozy Speech Bubble */}
+            <div className="pt-4 px-4 flex justify-center">
+              <div className="bg-white/95 border border-[#EAE2D3] rounded-full px-3.5 py-1 text-[11px] font-semibold text-[#3B322C] shadow-[0_3px_10px_rgba(59,50,44,0.05)]">
+                {profile
+                  ? `“${profile.name} 트랙으로 성장 중!”`
+                  : '“오늘은 어떤 기획을 해볼까?”'}
+              </div>
+            </div>
+
+            <div className="flex items-end justify-around pt-2 pb-4 px-4">
               <div className="flex flex-col items-center">
-                <PixelItemSprite itemId="planner_binder" size={46} />
+                <PixelItemSprite itemId="planner_binder" size={48} />
               </div>
               <div className="animate-float-gentle flex flex-col items-center">
                 <PixelPlannerAvatar
                   plannerType={progress.plannerType}
                   level={levelInfo.level}
-                  size={78}
+                  size={102}
                 />
               </div>
               <div className="flex flex-col items-center">
                 <PixelItemSprite
                   itemId={profile ? profile.recommendedStarterItemId : 'mos_excel'}
-                  size={46}
+                  size={48}
                 />
               </div>
             </div>
+
             <div
               className="py-2.5 border-t border-[#E2D9C8] flex items-center justify-between px-4 text-xs font-medium text-[#786D65]"
               style={{

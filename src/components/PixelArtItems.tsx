@@ -303,79 +303,209 @@ export const PixelPlannerAvatar: React.FC<{
   plannerType: PlannerTypeId | null;
   level: number;
   size?: number;
-}> = ({ plannerType, level, size = 84 }) => {
-  const sweaterColor =
+}> = ({ plannerType, level, size = 96 }) => {
+  const palette =
     plannerType === 'festival'
-      ? '#4DABF7'
+      ? { top: '#63B8FF', bottom: '#3A95E8', accent: '#FFD93D' }
       : plannerType === 'local'
-        ? '#6BCB77'
+        ? { top: '#7ED889', bottom: '#53B460', accent: '#FFD93D' }
         : plannerType === 'digital'
-          ? '#4DC0B5'
+          ? { top: '#67D5CA', bottom: '#39AFA4', accent: '#4DABF7' }
           : plannerType === 'archive'
-            ? '#F6B93B'
-            : '#6BCB77';
+            ? { top: '#FFD166', bottom: '#E5A93B', accent: '#6BCB77' }
+            : { top: '#7ED889', bottom: '#53B460', accent: '#4DABF7' };
+
+  const uid = plannerType ?? 'default';
 
   return (
     <svg
       width={size}
       height={size}
-      viewBox="0 0 80 80"
-      aria-label="문화기획자 캐릭터"
+      viewBox="0 0 96 96"
+      aria-label="문화기획자 2.5D 코지 캐릭터"
     >
-      {/* Soft Ground Shadow */}
-      <ellipse cx="40" cy="73" rx="20" ry="4.5" fill="#3B322C" opacity="0.14" />
+      <defs>
+        <radialGradient id={`skin-${uid}`} cx="42%" cy="35%" r="65%">
+          <stop offset="0%" stopColor="#FFF0E2" />
+          <stop offset="70%" stopColor="#FFE0C6" />
+          <stop offset="100%" stopColor="#F5C7A3" />
+        </radialGradient>
+        <linearGradient id={`sweater-${uid}`} x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stopColor={palette.top} />
+          <stop offset="100%" stopColor={palette.bottom} />
+        </linearGradient>
+        <radialGradient id={`hair-${uid}`} cx="40%" cy="25%" r="70%">
+          <stop offset="0%" stopColor="#7A6254" />
+          <stop offset="65%" stopColor="#5C493E" />
+          <stop offset="100%" stopColor="#46362E" />
+        </radialGradient>
+      </defs>
 
-      {/* Cute Rounded Shoes */}
-      <rect x="27" y="64" width="10" height="7" rx="3.5" fill="#6D584B" stroke="#4D423A" strokeWidth="2.2" />
-      <rect x="43" y="64" width="10" height="7" rx="3.5" fill="#6D584B" stroke="#4D423A" strokeWidth="2.2" />
+      {/* Soft 2.5D Floor Contact Shadow */}
+      <ellipse cx="48" cy="87" rx="23" ry="5" fill="#3B322C" opacity="0.15" />
 
-      {/* Plump Body / Cozy Sweater */}
-      <rect x="23" y="42" width="34" height="24" rx="12" fill={sweaterColor} stroke="#4D423A" strokeWidth="2.5" />
-      {/* Sweater Collar */}
-      <path d="M32 42 Q40 48 48 42" fill="#FFFFFF" stroke="#4D423A" strokeWidth="2" />
-      {/* Planner Lanyard Badge */}
-      <rect x="37" y="48" width="6" height="8" rx="2" fill="#FFD93D" stroke="#4D423A" strokeWidth="1.8" />
+      {/* Plump Rounded Boots */}
+      <rect x="33" y="75" width="12" height="9" rx="4.5" fill="#6D584B" stroke="#4D423A" strokeWidth="2.4" />
+      <rect x="51" y="75" width="12" height="9" rx="4.5" fill="#6D584B" stroke="#4D423A" strokeWidth="2.4" />
+      <ellipse cx="37" cy="77.5" rx="3" ry="1.2" fill="#9A8273" opacity="0.6" />
+      <ellipse cx="55" cy="77.5" rx="3" ry="1.2" fill="#9A8273" opacity="0.6" />
 
-      {/* Little Arms */}
-      <ellipse cx="20" cy="52" rx="5" ry="7" transform="rotate(16 20 52)" fill={sweaterColor} stroke="#4D423A" strokeWidth="2.2" />
-      <ellipse cx="60" cy="52" rx="5" ry="7" transform="rotate(-16 60 52)" fill={sweaterColor} stroke="#4D423A" strokeWidth="2.2" />
+      {/* Cute Chubby Hands / Arms */}
+      <ellipse
+        cx="24"
+        cy="62"
+        rx="6"
+        ry="8.5"
+        transform="rotate(20 24 62)"
+        fill={`url(#sweater-${uid})`}
+        stroke="#4D423A"
+        strokeWidth="2.4"
+      />
+      <ellipse
+        cx="72"
+        cy="62"
+        rx="6"
+        ry="8.5"
+        transform="rotate(-20 72 62)"
+        fill={`url(#sweater-${uid})`}
+        stroke="#4D423A"
+        strokeWidth="2.4"
+      />
+      <circle cx="21.5" cy="68.5" r="3.8" fill={`url(#skin-${uid})`} stroke="#4D423A" strokeWidth="2" />
+      <circle cx="74.5" cy="68.5" r="3.8" fill={`url(#skin-${uid})`} stroke="#4D423A" strokeWidth="2" />
 
-      {/* Round Head */}
-      <circle cx="40" cy="27" r="17" fill="#FFE6D0" stroke="#4D423A" strokeWidth="2.5" />
-
-      {/* Soft Hair / Beret */}
+      {/* Plump Torso / 2.5D Sweater */}
+      <rect
+        x="27"
+        y="49"
+        width="42"
+        height="30"
+        rx="15"
+        fill={`url(#sweater-${uid})`}
+        stroke="#4D423A"
+        strokeWidth="2.6"
+      />
+      {/* Sweater Specular Highlight */}
       <path
-        d="M23 25 C23 14 31 9 40 9 C49 9 57 14 57 25 C52 21 46 19 40 19 C34 19 28 21 23 25 Z"
-        fill="#5C493E"
+        d="M33 55 C33 52 38 51 42 52"
+        fill="none"
+        stroke="#FFFFFF"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        opacity="0.45"
+      />
+
+      {/* Crisp Collar */}
+      <path
+        d="M38 49 Q48 56 58 49"
+        fill="#FFFFFF"
         stroke="#4D423A"
         strokeWidth="2.2"
         strokeLinejoin="round"
       />
 
-      {/* Level Leaf / Star Pin on Hair */}
-      {level >= 2 && (
-        <circle cx="50" cy="15" r="4.5" fill="#FFD93D" stroke="#4D423A" strokeWidth="1.8" />
+      {/* Planner Staff Badge & Lanyard */}
+      <line x1="48" y1="53" x2="48" y2="59" stroke="#FFFFFF" strokeWidth="2" />
+      <rect x="43.5" y="58" width="9" height="10" rx="3" fill="#FFD93D" stroke="#4D423A" strokeWidth="2" />
+      <circle cx="48" cy="63" r="1.8" fill="#FFFFFF" />
+
+      {/* Ears */}
+      <circle cx="27" cy="34" r="5" fill={`url(#skin-${uid})`} stroke="#4D423A" strokeWidth="2.4" />
+      <circle cx="69" cy="34" r="5" fill={`url(#skin-${uid})`} stroke="#4D423A" strokeWidth="2.4" />
+
+      {/* Plump 2.5D Head */}
+      <circle
+        cx="48"
+        cy="31"
+        r="21"
+        fill={`url(#skin-${uid})`}
+        stroke="#4D423A"
+        strokeWidth="2.6"
+      />
+
+      {/* Soft Rounded Hair */}
+      <path
+        d="M27 29 C26 14 36 8 48 8 C60 8 70 14 69 29 C63 23 56 21 48 21 C40 21 33 23 27 29 Z"
+        fill={`url(#hair-${uid})`}
+        stroke="#4D423A"
+        strokeWidth="2.5"
+        strokeLinejoin="round"
+      />
+      {/* Hair Gloss Highlight */}
+      <path
+        d="M37 14 Q45 11 54 14"
+        fill="none"
+        stroke="#A48A79"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        opacity="0.7"
+      />
+
+      {/* Track-Specific Cute Accessory */}
+      {plannerType === 'festival' && (
+        /* Cute Stage Headset Mic */
+        <g>
+          <path d="M26 31 C24 20 35 7 48 7" fill="none" stroke="#4D423A" strokeWidth="2.2" strokeLinecap="round" />
+          <rect x="22" y="29" width="5" height="9" rx="2.5" fill="#4DABF7" stroke="#4D423A" strokeWidth="2" />
+          <path d="M25 36 Q32 42 40 41" fill="none" stroke="#4D423A" strokeWidth="1.8" strokeLinecap="round" />
+          <circle cx="40.5" cy="41" r="2" fill="#FFD93D" stroke="#4D423A" strokeWidth="1.5" />
+        </g>
       )}
-      {level >= 3 && (
+
+      {(plannerType === 'local' || plannerType === null) && (
+        /* Cute Animal Crossing Leaf Sprout */
+        <g>
+          <path d="M48 8 Q49 3 53 2" fill="none" stroke="#4D423A" strokeWidth="2" strokeLinecap="round" />
+          <path
+            d="M51 5 C51 1 58 0 59 5 C58 9 52 9 51 5 Z"
+            fill="#6BCB77"
+            stroke="#4D423A"
+            strokeWidth="2"
+          />
+        </g>
+      )}
+
+      {plannerType === 'digital' && (
+        /* Cute Round Creative Glasses */
+        <g>
+          <circle cx="40" cy="33" r="6.2" fill="#FFFFFF" fillOpacity="0.22" stroke="#4D423A" strokeWidth="1.8" />
+          <circle cx="56" cy="33" r="6.2" fill="#FFFFFF" fillOpacity="0.22" stroke="#4D423A" strokeWidth="1.8" />
+          <path d="M46.2 33 Q48 31.5 49.8 33" fill="none" stroke="#4D423A" strokeWidth="1.8" />
+        </g>
+      )}
+
+      {plannerType === 'archive' && (
+        /* Cozy Beret Pin */
+        <g>
+          <ellipse cx="59" cy="14" rx="7" ry="4" transform="rotate(14 59 14)" fill="#FFD93D" stroke="#4D423A" strokeWidth="2" />
+        </g>
+      )}
+
+      {/* Level Badge Pin */}
+      {level >= 2 && (
+        <circle cx="62" cy="19" r="4.5" fill="#FFD93D" stroke="#4D423A" strokeWidth="2" />
+      )}
+      {level >= 4 && (
         <path
-          d="M28 14 C25 9 32 7 34 12 Z"
-          fill="#6BCB77"
+          d="M34 14 L36 17 L39 18 L36 19 L34 22 L32 19 L29 18 L32 17 Z"
+          fill="#FFD93D"
           stroke="#4D423A"
-          strokeWidth="1.8"
+          strokeWidth="1.4"
         />
       )}
 
-      {/* Expressive Cute Eyes & Rosy Cheeks */}
-      <circle cx="33.5" cy="28" r="2.3" fill="#3B322C" />
-      <circle cx="46.5" cy="28" r="2.3" fill="#3B322C" />
-      <circle cx="34.2" cy="27.2" r="0.8" fill="#FFFFFF" />
-      <circle cx="47.2" cy="27.2" r="0.8" fill="#FFFFFF" />
+      {/* Expressive Glossy Eyes */}
+      <circle cx="40" cy="33" r="2.7" fill="#3B322C" />
+      <circle cx="56" cy="33" r="2.7" fill="#3B322C" />
+      <circle cx="41" cy="31.8" r="1" fill="#FFFFFF" />
+      <circle cx="57" cy="31.8" r="1" fill="#FFFFFF" />
 
-      <ellipse cx="29" cy="31.5" rx="3" ry="1.8" fill="#FF9E9E" opacity="0.7" />
-      <ellipse cx="51" cy="31.5" rx="3" ry="1.8" fill="#FF9E9E" opacity="0.7" />
+      {/* Plump Rosy Cheeks */}
+      <ellipse cx="34" cy="37.5" rx="3.8" ry="2.2" fill="#FF9E9E" opacity="0.72" />
+      <ellipse cx="62" cy="37.5" rx="3.8" ry="2.2" fill="#FF9E9E" opacity="0.72" />
 
-      {/* Happy Smile */}
-      <path d="M37 32.5 Q40 35.5 43 32.5" fill="none" stroke="#4D423A" strokeWidth="2" strokeLinecap="round" />
+      {/* Cute Smile */}
+      <path d="M44.5 38.5 Q48 42 51.5 38.5" fill="none" stroke="#4D423A" strokeWidth="2.2" strokeLinecap="round" />
     </svg>
   );
 };
