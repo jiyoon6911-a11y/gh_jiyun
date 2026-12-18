@@ -153,7 +153,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
                   </p>
                 </div>
                 <div className="pt-2.5 border-t border-[#EAE2D3] text-xs text-[#786D65]">
-                  방 테마가 <strong className="text-[#3B322C]">{activeProfile.roomTheme.themeLabel}</strong>로 설정되었습니다.
+                  이 유형을 바탕으로 내 기획의 방 테마와 앞으로 준비할 역량 아이템이 추천됩니다.
                 </div>
               </div>
             </div>
@@ -191,7 +191,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
         {/* Progress Header */}
         <div className="flex items-center justify-between gap-4 mb-3">
           <span className="text-xs font-semibold text-[#786D65]">
-            문화기획자 성향 테스트
+            나는 어떤 분야의 기획자가 되면 좋을까? · 5문항 성향 탐색
           </span>
           <span className="font-cozy text-sm text-[#49A554] tabular-nums">
             {currentQuestion.stepLabel}

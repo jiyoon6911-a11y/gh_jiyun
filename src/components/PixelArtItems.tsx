@@ -379,3 +379,127 @@ export const PixelPlannerAvatar: React.FC<{
     </svg>
   );
 };
+
+export const CreatorAvatar: React.FC<{ size?: number }> = ({ size = 112 }) => {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 96 96"
+      aria-label="제작자 홍지윤 캐릭터"
+    >
+      {/* Cozy pastel backdrop circle */}
+      <circle cx="48" cy="48" r="44" fill="#E9F8EB" stroke="#CBEBD0" strokeWidth="2.5" />
+      <circle cx="24" cy="24" r="3" fill="#FFD93D" opacity="0.8" />
+      <circle cx="74" cy="28" r="2.2" fill="#4DABF7" opacity="0.7" />
+
+      {/* Ground shadow */}
+      <ellipse cx="48" cy="85" rx="22" ry="4" fill="#3B322C" opacity="0.12" />
+
+      {/* Deep Forest Green Hoodie Body */}
+      <path
+        d="M24 83 C24 64 33 56 48 56 C63 56 72 64 72 83 Z"
+        fill="#215340"
+        stroke="#3B322C"
+        strokeWidth="2.5"
+        strokeLinejoin="round"
+      />
+
+      {/* Hoodie Collar / Hood Fold */}
+      <path
+        d="M32 58 Q48 68 64 58 Q61 52 48 52 Q35 52 32 58 Z"
+        fill="#1A4233"
+        stroke="#3B322C"
+        strokeWidth="2.2"
+        strokeLinejoin="round"
+      />
+      {/* White tee peeking slightly inside */}
+      <path d="M41 56 Q48 61 55 56" fill="none" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" />
+
+      {/* Hoodie Drawstrings */}
+      <path d="M43 60 L41 72" stroke="#16362A" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M53 60 L55 72" stroke="#16362A" strokeWidth="2.2" strokeLinecap="round" />
+      <circle cx="41" cy="72.5" r="1.4" fill="#D5DFD9" />
+      <circle cx="55" cy="72.5" r="1.4" fill="#D5DFD9" />
+
+      {/* Subtle varsity lettering bar on hoodie chest */}
+      <path
+        d="M38 77 Q48 74 58 77"
+        fill="none"
+        stroke="#EAE2D3"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        opacity="0.85"
+      />
+
+      {/* Ears */}
+      <circle cx="28.5" cy="39" r="4.2" fill="#FFE2C8" stroke="#3B322C" strokeWidth="2.2" />
+      <circle cx="67.5" cy="39" r="4.2" fill="#FFE2C8" stroke="#3B322C" strokeWidth="2.2" />
+
+      {/* Neck */}
+      <rect x="43" y="49" width="10" height="8" rx="3" fill="#FAD7BA" />
+
+      {/* Round Face */}
+      <circle cx="48" cy="37" r="19" fill="#FFE6D0" stroke="#3B322C" strokeWidth="2.5" />
+
+      {/* Cute Eyes */}
+      <circle cx="40.5" cy="38.5" r="2.1" fill="#2A2421" />
+      <circle cx="55.5" cy="38.5" r="2.1" fill="#2A2421" />
+      <circle cx="41.2" cy="37.8" r="0.7" fill="#FFFFFF" />
+      <circle cx="56.2" cy="37.8" r="0.7" fill="#FFFFFF" />
+
+      {/* Soft Rosy Cheeks */}
+      <ellipse cx="35.5" cy="43" rx="3.2" ry="1.8" fill="#FF9E9E" opacity="0.65" />
+      <ellipse cx="60.5" cy="43" rx="3.2" ry="1.8" fill="#FF9E9E" opacity="0.65" />
+
+      {/* Nose & Gentle Smile */}
+      <path d="M47 41.5 Q48 42.8 49 41.5" fill="none" stroke="#D19A7C" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M44.5 46 Q48 48.8 51.5 46" fill="none" stroke="#3B322C" strokeWidth="1.9" strokeLinecap="round" />
+
+      {/* Fluffy Short Black Hair with Bangs */}
+      <path
+        d="M27 36 C25 22 34 12 48 12 C62 12 71 22 69 36 C67 31 64 28 60 28 C58 31 54 32 51 29 C49 32 45 32 42 29 C38 32 34 31 32 28 C29 29 28 32 27 36 Z"
+        fill="#242120"
+        stroke="#242120"
+        strokeWidth="2"
+        strokeLinejoin="round"
+      />
+      {/* Top hair parting / fluffy crown highlight */}
+      <path
+        d="M36 19 Q42 15 48 18 Q54 15 60 19"
+        fill="none"
+        stroke="#46413E"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+
+      {/* Thin Round Wire Glasses */}
+      <circle
+        cx="40.5"
+        cy="38.5"
+        r="6.8"
+        fill="#FFFFFF"
+        fillOpacity="0.18"
+        stroke="#5A524C"
+        strokeWidth="1.4"
+      />
+      <circle
+        cx="55.5"
+        cy="38.5"
+        r="6.8"
+        fill="#FFFFFF"
+        fillOpacity="0.18"
+        stroke="#5A524C"
+        strokeWidth="1.4"
+      />
+      {/* Glasses bridge & temples */}
+      <path d="M47.3 38.2 Q48 36.8 48.7 38.2" fill="none" stroke="#5A524C" strokeWidth="1.4" strokeLinecap="round" />
+      <line x1="29.5" y1="37" x2="33.7" y2="38" stroke="#5A524C" strokeWidth="1.3" strokeLinecap="round" />
+      <line x1="62.3" y1="38" x2="66.5" y2="37" stroke="#5A524C" strokeWidth="1.3" strokeLinecap="round" />
+      {/* Subtle lens reflection */}
+      <line x1="37" y1="35" x2="39" y2="33.5" stroke="#FFFFFF" strokeWidth="1.2" strokeLinecap="round" opacity="0.8" />
+      <line x1="52" y1="35" x2="54" y2="33.5" stroke="#FFFFFF" strokeWidth="1.2" strokeLinecap="round" opacity="0.8" />
+    </svg>
+  );
+};
+

@@ -36,14 +36,14 @@ export const LandingView: React.FC<LandingViewProps> = ({
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-[40px] text-[#3B322C] leading-[1.25] text-balance">
-              나와 어울리는 문화기획 트랙을 찾고,
+              기획자는 되고 싶지만,
               <br />
-              나만의 기획의 방을 채워보세요
+              나는 어떤 분야와 어울릴까?
             </h1>
 
             <p className="text-[15px] sm:text-base text-[#786D65] max-w-xl leading-relaxed">
-              기획은 하고 싶지만 어디서부터 시작해야 할지 막막할 때, 5가지 질문으로 나의 기획 성향을 확인하고
-              실무 퀘스트를 풀며 필요한 역량과 자격증 아이템으로 작업실을 꾸며보는 입문 탐색 플랫폼입니다.
+              문화기획에 관심은 있지만 공연, 로컬 공간, 디지털 콘텐츠, 아카이빙 중 어디가 내 자리일지 고민될 때가 많죠.
+              5가지 질문으로 나와 잘 맞는 기획 트랙을 찾고, 실무 퀘스트를 풀며 필요한 역량 아이템으로 나만의 기획의 방을 채워보세요.
             </p>
           </div>
 
@@ -166,30 +166,30 @@ export const LandingView: React.FC<LandingViewProps> = ({
         <div className="cozy-card-sm p-5">
           <div className="flex items-center gap-2 text-[#3B322C] font-bold mb-2">
             <Compass className="w-4 h-4 text-[#49A554]" />
-            <h2 className="text-base">01. 5문항 성향 탐색</h2>
+            <h2 className="text-base">01. 내 성향과 맞는 분야 찾기</h2>
           </div>
           <p className="text-sm text-[#786D65]">
-            공연·로컬·디지털·아카이빙 중 내가 가장 에너지를 얻는 기획 방향을 진단합니다.
+            무대 현장, 동네 공간, 디지털 웹, 사람과 기록 중 내가 가장 가슴 뛰는 기획 방향을 먼저 진단해 봅니다.
           </p>
         </div>
 
         <div className="cozy-card-sm p-5">
           <div className="flex items-center gap-2 text-[#3B322C] font-bold mb-2">
             <Sparkles className="w-4 h-4 text-[#4DABF7]" />
-            <h2 className="text-base">02. 맞춤형 실무 퀘스트</h2>
+            <h2 className="text-base">02. 작은 실무부터 경험하기</h2>
           </div>
           <p className="text-sm text-[#786D65]">
-            한 줄 기획 선언문과 돌발상황 퀴즈, 트랙별 실무 미션을 수행하며 감각을 익힙니다.
+            한 줄 기획 선언문과 돌발상황 퀴즈, 선택한 분야의 실무 퀘스트를 풀며 기획자의 감각을 자연스럽게 익힙니다.
           </p>
         </div>
 
         <div className="cozy-card-sm p-5">
           <div className="flex items-center gap-2 text-[#3B322C] font-bold mb-2">
             <LayoutGrid className="w-4 h-4 text-[#49A554]" />
-            <h2 className="text-base">03. 역량 아이템으로 방 채우기</h2>
+            <h2 className="text-base">03. 준비할 역량으로 방 채우기</h2>
           </div>
           <p className="text-sm text-[#786D65]">
-            코인으로 나에게 필요한 자격증·툴 아이템을 모아 방에 배치하고 준비 팁을 확인합니다.
+            앞으로 어떤 자격증과 툴을 익히면 좋을지 아이템으로 모아 방에 배치하고, 추천 준비 팁까지 확인합니다.
           </p>
         </div>
       </section>
@@ -242,16 +242,15 @@ export const LandingView: React.FC<LandingViewProps> = ({
           <div className="space-y-2 max-w-3xl">
             <div className="flex items-center gap-2 text-xs font-bold text-[#49A554]">
               <BarChart3 className="w-4 h-4" />
-              <span>기획 배경 요약 · 왜 세부 분야 탐색이 필요할까요?</span>
+              <span>기획 배경 요약 · 왜 나에게 맞는 분야 탐색이 필요할까요?</span>
             </div>
             <h2 className="text-lg sm:text-xl text-[#3B322C]">
-              ‘문화기획’이라는 이름 안에는 전혀 다른 실무와 역량이 공존합니다
+              “문화기획자가 되고 싶은데, 어떤 분야를 준비해야 할까요?”
             </h2>
             <p className="text-sm text-[#786D65] leading-relaxed">
-              실제 문화예술·콘텐츠 신입 채용 공고와 공공 통계를 살펴보면, 현장 운영과 큐시트 조율이 중심인
-              공연 분야부터 공간 리서치, SNS·웹 프로토타이핑, 커뮤니티 기록화까지 요구되는 툴과 자격증이 뚜렷하게
-              나뉩니다. 막연히 스펙을 쌓기 전에 나에게 맞는 세부 트랙을 먼저 가늠해 보면 첫 프로젝트와 커리어 준비가
-              훨씬 선명해집니다.
+              막상 문화기획을 준비하다 보면 같은 ‘기획자’라도 공연 현장 큐시트, 동네 공간 답사, SNS·웹 프로토타이핑,
+              커뮤니티 기록화처럼 다루는 툴과 실무가 전혀 다르다는 걸 알게 됩니다. 무작정 모든 스펙을 쫓기보다 나와 잘 맞는
+              세부 트랙을 먼저 찾아보면, 어떤 자격증과 작은 프로젝트부터 시작할지 훨씬 또렷해집니다.
             </p>
           </div>
 

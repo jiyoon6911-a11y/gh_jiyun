@@ -370,7 +370,7 @@ export const RoomView: React.FC<RoomViewProps> = ({
               {!progress.plannerType && (
                 <div className="rounded-[18px] bg-[#E8F4FE] border border-[#BBDDFB] px-4 py-3 flex items-center justify-between gap-2 text-xs">
                   <span className="text-[#3B322C]">
-                    성향 테스트를 완료하면 내 유형 맞춤 퀘스트 3종이 열립니다.
+                    어떤 분야의 기획자가 내게 맞을지 궁금하다면 성향 테스트로 맞춤 퀘스트를 열어보세요.
                   </span>
                   <button
                     type="button"
